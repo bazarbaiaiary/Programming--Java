@@ -1,9 +1,9 @@
 import java.util.Comparator;
 import java.util.Iterator;
 
-public interface MyTreeSet extends Iterable {
+public interface MyTreeSet<E> extends Iterable<E> {
 
-    boolean add(E value);
+    boolean add (E value);
 
     boolean remove(Object value);
 
@@ -12,6 +12,8 @@ public interface MyTreeSet extends Iterable {
     int size();
 
     void clear();
+
+    // Добавление элемента
 
     Comparator<? super E> comparator();
 

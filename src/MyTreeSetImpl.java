@@ -1,9 +1,8 @@
 import java.util.Comparator;
 import java.util.Iterator;
-import java.util.NoSuchElementException;
 import java.util.AbstractSet;
 
-public class MyTreeSetImpl extends AbstractSet
+public class MyTreeSetImpl<E> extends AbstractSet<E>
         implements MyTreeSet <E> {
 
     private class Node {
@@ -17,6 +16,21 @@ public class MyTreeSetImpl extends AbstractSet
             this.parent = parent;
         }
     }
+
+        @Override
+        public Iterator <E> iterator() {
+            return null;
+        }
+
+        @Override
+        public boolean add(E value) {
+            return false;
+        }
+
+        @Override
+        public int size() {
+            return 0;
+        }
 
     private Node root;
     private int size;
@@ -49,45 +63,60 @@ public class MyTreeSetImpl extends AbstractSet
     }
 
     // Добавление элемента
+//    @Override
+//    public boolean add(E value) {
+//
+//        if (root == null) {
+//            root = new Node(value, null);
+//            size++;
+//            return true;
+//        }
+//
+//        Node current = root;
+//
+//        while (true) {
+//
+//            int result = compare(value, current.value);
+//
+//            if (result == 0) {
+//                return false;
+//            }
+//
+//            if (result < 0) {
+//
+//                if (current.left == null) {
+//                    current.left = new Node(value, current);
+//                    size++;
+//                    return true;
+//                }
+//
+//                current = current.left;
+//
+//            } else {
+//
+//                if (current.right == null) {
+//                    current.right = new Node(value, current);
+//                    size++;
+//                    return true;
+//                }
+//
+//                current = current.right;
+//            }
+//        }
+//    }
+
     @Override
-    public boolean add(E value) {
+    public Comparator<? super E> comparator() {
+        return null;
+    }
 
-        if (root == null) {
-            root = new Node(value, null);
-            size++;
-            return true;
-        }
+    @Override
+    public Iterator<E> descendingIterator() {
+        return null;
+    }
 
-        Node current = root;
-
-        while (true) {
-
-            int result = compare(value, current.value);
-
-            if (result == 0) {
-                return false;
-            }
-
-            if (result < 0) {
-
-                if (current.left == null) {
-                    current.left = new Node(value, current);
-                    size++;
-                    return true;
-                }
-
-                current = current.left;
-
-            } else {
-
-                if (current.right == null) {
-                    current.right = new Node(value, current);
-                    size++;
-                    return true;
-                }
-
-                current = current.right;
-            }
-        }
+    @Override
+    public MyTreeSet<E> descendingSet() {
+        return null;
     }
 }
